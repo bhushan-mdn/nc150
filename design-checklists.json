@@ -1,0 +1,40 @@
+[
+  {
+    "track": "lld",
+    "category": "Go LLD & Concurrency Machine Coding",
+    "items": [
+      {"name": "Sharded Thread-Safe LRU Cache + TTL", "difficulty": "Medium"},
+      {"name": "Token Bucket Rate Limiter", "difficulty": "Medium"},
+      {"name": "Bounded Worker Pool with Context Shutdown", "difficulty": "Medium"},
+      {"name": "In-Memory Pub-Sub Event Broker", "difficulty": "Hard"},
+      {"name": "Delayed Task Scheduler (Min-Heap + Timer)", "difficulty": "Medium"}
+    ]
+  },
+  {
+    "track": "hld",
+    "category": "High-Level Distributed System Design (HLD)",
+    "items": [
+      {"name": "Scalable URL Shortener (KGS + Base62)", "difficulty": "Easy"},
+      {"name": "Snowflake Distributed Unique ID Generator", "difficulty": "Easy"},
+      {"name": "Consistent Hashing Ring with Virtual Nodes", "difficulty": "Medium"},
+      {"name": "Distributed Redis Rate Limiter (Lua Scripts)", "difficulty": "Medium"},
+      {"name": "Distributed Key-Value Store (Quorum Consensus)", "difficulty": "Hard"},
+      {"name": "High-Throughput Notification Service", "difficulty": "Medium"},
+      {"name": "Idempotent Payment Gateway Workflow", "difficulty": "Hard"},
+      {"name": "Real-Time Chat Service (WebSocket Gateway)", "difficulty": "Hard"}
+    ]
+  },
+  {
+    "track": "behavioral",
+    "category": "Behavioral Stories",
+    "items": [
+      {"name": "Owning an ambiguous project from plan to delivery", "difficulty": "Medium"},
+      {"name": "Explaining a difficult technical trade-off", "difficulty": "Medium"},
+      {"name": "Resolving a production incident or reliability issue", "difficulty": "Hard"},
+      {"name": "Handling disagreement or a cross-team challenge", "difficulty": "Medium"},
+      {"name": "A mistake, what I learned, and what I changed", "difficulty": "Medium"},
+      {"name": "Mentoring or raising engineering quality", "difficulty": "Medium"},
+      {"name": "Delivering measurable impact beyond my own coding", "difficulty": "Medium"}
+    ]
+  }
+]

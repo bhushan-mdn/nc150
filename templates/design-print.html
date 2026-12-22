@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nc150 · Interview Checklist</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; color:#111; background:#fff; font:9pt/1.2 Arial,Helvetica,sans-serif; }
+    .toolbar { display:flex; justify-content:space-between; max-width:1000px; margin:0 auto; padding:12px 16px; font:14px/1.4 system-ui,sans-serif; }
+    .toolbar a,.toolbar button { padding:7px 10px; color:#111; background:white; border:1px solid #888; border-radius:5px; text-decoration:none; }
+    .actions { display:flex; gap:8px; }
+    main { max-width:1000px; margin:0 auto; padding:0 16px 16px; }
+    .title { margin:0 0 8px; padding-bottom:5px; border-bottom:1px solid #555; font-size:13pt; }
+    .categories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9mm; align-items:start; }
+    section { break-inside:avoid; page-break-inside:avoid; }
+    h2 { margin:0; padding:4px 5px; border-bottom:1px solid #555; font-size:9pt; }
+    table { width:100%; border-collapse:collapse; table-layout:fixed; }
+    th,td { padding:3px 4px; border-bottom:.4pt solid #ccc; vertical-align:middle; }
+    thead th { font-size:7pt; font-weight:600; }
+    td.check,th.check { width:7mm; text-align:center; }
+    td.difficulty,th.difficulty { width:8mm; text-align:center; }
+    td.status,th.status { width:18mm; text-align:center; }
+    .box { display:inline-block; width:8px; height:8px; border:.7pt solid #333; }
+    @page { size:A4 portrait; margin:10mm; }
+    @media print {
+      .toolbar { display:none; }
+      main { max-width:none; padding:0; }
+      .title { margin-bottom:5px; }
+      .categories { gap:7mm; }
+      th,td { padding:2px 3px; }
+    }
+    @media screen and (max-width:680px) { .categories { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>Design Prep · {{.TrackName}}</strong>
+    <div class="actions"><a href="/design?track={{.Track}}">Back</a><button type="button" onclick="window.print()">Print</button></div>
+  </div>
+  <main>
+    <h1 class="title">Interview checklist · {{.TrackName}}</h1>
+    <div class="categories">
+      {{range .Categories}}
+      <section>
+        <h2>{{.Category}}</h2>
+        <table>
+          <thead><tr><th class="check">□</th><th>Exercise</th><th class="difficulty">D</th><th class="status">Status</th></tr></thead>
+          <tbody>
+            {{range .Items}}
+            <tr><td class="check"><span class="box"></span></td><td>{{.Name}}</td><td class="difficulty">{{slice .Difficulty 0 1}}</td><td class="status">{{if eq .Status "new"}}New{{else if eq .Status "attempted"}}Try{{else if eq .Status "solved"}}Done{{else}}Review{{end}}</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      </section>
+      {{end}}
+    </div>
+  </main>
+</body>
+</html>

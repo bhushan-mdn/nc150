@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nc150 · Prep</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('nc150-theme') || 'dark'; } catch (_) {}</script>
+  <link rel="stylesheet" href="/static/app.css">
+  <style>
+    :root { color-scheme:light; --bg:#f7f8fa; --panel:#fff; --ink:#17191f; --muted:#717784; --line:#e6e8ed; --accent:#4f46e5; --accent-soft:#eef2ff; --row:#f8f9fb; --good:#15966a; }
+    :root[data-theme="dark"] { color-scheme:dark; --bg:#09090b; --panel:#111114; --ink:#f1f1f4; --muted:#9a9ba5; --line:#27272c; --accent:#a5a0ff; --accent-soft:#1d1b32; --row:#17171b; --good:#61d6a5; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:18px; }
+    body { margin:0; color:var(--ink); background:var(--bg); font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .app-frame { max-width:1540px; margin:auto; padding:0 24px 40px; }
+    .topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:68px; margin:0 -24px 22px; padding:0 24px; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--bg) 90%,transparent); backdrop-filter:blur(16px); }
+    .brand,.top-actions,.primary-nav,.list-tabs,.topic-link,.topic-link-label,.section-heading,.problem-title,.problem-meta { display:flex; align-items:center; }
+    .brand { gap:10px; min-width:max-content; color:var(--ink); text-decoration:none; font-weight:700; letter-spacing:-.03em; }
+    .brand-mark { display:grid; width:30px; height:30px; place-items:center; color:#fff; background:linear-gradient(145deg,#8078ff,#5146d8); border-radius:9px; font-size:12px; box-shadow:0 4px 14px #5146d833; }
+    .primary-nav { gap:4px; height:68px; margin-right:auto; margin-left:26px; }
+    .primary-nav a { display:flex; align-items:center; gap:8px; height:100%; padding:0 13px; border-bottom:2px solid transparent; color:var(--muted); text-decoration:none; font-weight:550; }
+    .primary-nav a:hover,.primary-nav a.active { color:var(--ink); }
+    .primary-nav a.active { border-bottom-color:var(--accent); }
+    .top-actions { gap:7px; }
+    .top-actions .btn { min-height:34px; height:34px; font-size:12px; }
+    .layout { display:grid; grid-template-columns:246px minmax(0,1fr); gap:22px; align-items:start; }
+    .topic-sidebar { position:sticky; top:88px; max-height:calc(100vh - 104px); overflow:auto; padding:13px 10px; border:1px solid var(--line); border-radius:13px; background:var(--panel); }
+    .topic-sidebar summary { display:flex; align-items:center; justify-content:space-between; padding:3px 8px 11px; cursor:pointer; font-size:12px; font-weight:700; list-style:none; }
+    .topic-sidebar summary::-webkit-details-marker { display:none; }
+    .topic-sidebar summary span:last-child { color:var(--muted); font-weight:500; }
+    .topic-links { display:grid; gap:3px; }
+    .topic-link { position:relative; flex-wrap:wrap; gap:5px 8px; padding:8px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:12px; }
+    .topic-link:hover { color:var(--ink); background:var(--row); }
+    .topic-link-label { flex:1 1 100%; justify-content:space-between; gap:6px; }
+    .topic-link-label span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .topic-link-label span:last-child { color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+    .topic-progress { width:100%; height:3px; overflow:hidden; background:var(--line); border-radius:5px; }
+    .topic-progress i { display:block; height:100%; background:var(--good); border-radius:5px; }
+    .content { min-width:0; }
+    .page-heading { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin:4px 0 16px; }
+    h1 { margin:0; font-size:25px; letter-spacing:-.04em; }
+    .subtitle { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .list-tabs { gap:5px; padding:4px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+    .list-tabs .btn { min-height:31px; height:31px; border:0; color:var(--muted); font-size:11px; }
+    .list-tabs .btn.active { color:var(--ink); background:var(--accent-soft); }
+    .stat-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-bottom:16px; }
+    .stat { min-height:77px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:var(--panel); }
+    .stat strong { display:block; font-size:20px; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+    .stat span { color:var(--muted); font-size:11px; }
+    .stat-primary { display:flex; flex-direction:column; justify-content:center; }
+    .progress { height:4px; margin-top:8px; overflow:hidden; background:var(--line); border-radius:8px; }
+    .progress i { display:block; height:100%; background:var(--accent); border-radius:8px; }
+    .difficulty-panel { margin:0 0 16px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:var(--panel); }
+    .difficulty-heading { display:flex; justify-content:space-between; gap:10px; margin-bottom:8px; color:var(--muted); font-size:10px; }
+    .difficulty-chart { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .difficulty-chart label { display:flex; justify-content:space-between; gap:8px; font-size:10px; }
+    .difficulty-chart label span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
+    .difficulty-track { height:4px; margin-top:5px; overflow:hidden; background:var(--line); border-radius:6px; }
+    .difficulty-track i { display:block; height:100%; background:var(--good); border-radius:6px; }
+    .sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; align-items:start; }
+    .topic-card { position:relative; min-width:0; overflow:visible; border:1px solid var(--line); border-radius:12px; background:var(--panel); scroll-margin-top:82px; }
+    .topic-card:has(.status-picker.open) { z-index:10; }
+    .section-heading { justify-content:space-between; gap:10px; min-height:42px; padding:9px 12px; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--panel),var(--row) 55%); }
+    .section-heading h2 { overflow:hidden; margin:0; font-size:12px; font-weight:650; text-overflow:ellipsis; white-space:nowrap; }
+    .section-tools { display:flex; align-items:center; gap:8px; }
+    .section-count { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:10px; white-space:nowrap; }
+    .section-count .mini-progress { width:36px; height:3px; overflow:hidden; background:var(--line); border-radius:4px; }
+    .mini-progress i { display:block; height:100%; background:var(--good); }
+    table { width:100%; border-collapse:collapse; table-layout:fixed; }
+    .problem-row { display:grid; grid-template-columns:31px minmax(0,1fr) 32px 112px; align-items:center; min-height:48px; border-top:1px solid var(--line); transition:background .15s ease; }
+    .problem-row:first-child { border-top:0; }
+    .problem-row:hover { background:var(--row); }
+    td { min-width:0; padding:6px 3px; }
+    td.star { text-align:center; }
+    td.name { min-width:0; }
+    td.difficulty { text-align:center; }
+    td.status { padding-right:8px; text-align:right; }
+    button.star { width:25px; min-height:28px; height:28px; padding:0; border:0; color:#d5a522; background:transparent; font-size:16px; }
+    button.star:hover { background:var(--accent-soft); }
+    .problem-title { min-width:0; gap:5px; }
+    .problem-link { overflow:hidden; color:var(--ink); font-size:11.5px; font-weight:550; text-decoration:none; text-overflow:ellipsis; white-space:nowrap; }
+    .problem-link:hover { color:var(--accent); }
+    .external-icon { flex:0 0 auto; color:var(--muted); opacity:.65; }
+    .problem-meta { flex-wrap:wrap; gap:4px 7px; margin-top:3px; color:var(--muted); font-size:9px; }
+    .review-date { color:var(--accent); }
+    .lc-id { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .extra-tag,.premium-tag { padding:1px 5px; border:1px solid var(--line); border-radius:5px; font-size:8px; text-transform:uppercase; }
+    .community-link { color:var(--accent); text-decoration:none; }
+    .community-link:hover { text-decoration:underline; }
+    .attempt-form { display:inline-flex; margin:0; }
+    .attempt-button { width:19px; height:19px; padding:0; color:var(--muted); border:0; border-radius:5px; background:transparent; font:inherit; font-size:12px; cursor:pointer; }
+    .attempt-button:hover { color:var(--accent); background:var(--accent-soft); }
+    .difficulty-badge { display:inline-grid; width:22px; height:22px; place-items:center; border:1px solid var(--line); border-radius:7px; color:var(--muted); font-size:9px; font-weight:700; }
+    .difficulty-badge[data-difficulty="Easy"] { color:#13a276; background:#13a27612; border-color:#13a27635; }
+    .difficulty-badge[data-difficulty="Medium"] { color:#d39712; background:#d3971212; border-color:#d3971235; }
+    .difficulty-badge[data-difficulty="Hard"] { color:#e56b79; background:#e56b7912; border-color:#e56b7935; }
+    .history-log { position:relative; }
+    .history-log summary { cursor:pointer; color:var(--accent); }
+    .history-log ul { position:absolute; z-index:12; left:0; top:100%; width:240px; max-height:190px; overflow:auto; margin:4px 0 0; padding:8px 8px 8px 23px; border:1px solid var(--line); border-radius:8px; background:var(--panel); box-shadow:0 12px 30px #0002; }
+    .review-done { margin-top:4px; }
+    .review-done button { width:104px; min-height:24px; height:24px; padding:0 5px; color:var(--accent); border:1px solid var(--line); border-radius:6px; background:var(--panel); font-size:9px; }
+    .topic-open { padding:2px 6px; color:var(--muted); border:1px solid var(--line); border-radius:6px; background:transparent; font:inherit; font-size:9px; cursor:pointer; }
+    .topic-dialog { width:min(560px,calc(100vw - 28px)); max-height:80vh; padding:0; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 20px 70px #0005; }
+    .topic-dialog::backdrop { background:#050509a8; backdrop-filter:blur(3px); }
+    .dialog-head { display:flex; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line); }
+    .dialog-head h3 { margin:0; font-size:16px; }
+    .dialog-head p { margin:4px 0 0; color:var(--muted); font-size:11px; }
+    .dialog-close { width:30px; height:30px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--panel); cursor:pointer; }
+    .dialog-list { display:grid; gap:4px; max-height:60vh; overflow:auto; margin:0; padding:12px 18px; list-style:none; }
+    .dialog-list li { display:flex; justify-content:space-between; gap:12px; padding:7px 8px; border-radius:7px; background:var(--row); font-size:11px; }
+    .dialog-list a { color:var(--ink); text-decoration:none; }
+    .dialog-list small { color:var(--muted); }
+    .status-picker { position:relative; display:inline-block; text-align:left; }
+    .status-picker.open { z-index:50; }
+    .status-pill { display:flex; align-items:center; justify-content:space-between; gap:9px; min-width:104px; height:30px; padding:0 9px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--panel); font-size:10px; font-weight:600; font-family:inherit; cursor:pointer; appearance:none; }
+    .status-pill::after { content:"⌄"; color:var(--muted); font-size:12px; }
+    .status-pill[data-status="solved"] { color:#15966a; border-color:#15966a40; background:#15966a10; }
+    .status-pill[data-status="attempted"] { color:#4b7ed8; border-color:#4b7ed840; background:#4b7ed810; }
+    .status-pill[data-status="review"] { color:#d39712; border-color:#d3971240; background:#d3971210; }
+    .status-menu { display:none; position:absolute; z-index:40; top:calc(100% + 5px); right:0; width:150px; padding:4px; border:1px solid var(--line); border-radius:9px; background:var(--panel); box-shadow:0 12px 30px #0003; }
+    .status-picker.open .status-menu { display:block; }
+    .status-option { margin:0; }
+    .status-option button { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:31px; padding:0 8px; border:0; border-radius:6px; color:var(--ink); background:transparent; font-size:11px; font-family:inherit; text-align:left; cursor:pointer; }
+    .status-option button:hover,.status-option button[aria-current="true"] { background:var(--row); }
+    .status-check { color:var(--good); font-weight:700; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    footer { margin-top:15px; color:var(--muted); font-size:10px; }
+    @media(max-width:1120px) { .layout { grid-template-columns:210px minmax(0,1fr); gap:14px; } .sections { grid-template-columns:1fr; } }
+    @media(max-width:820px) { .app-frame { padding:0 12px 30px; } .topbar { margin:0 -12px 16px; padding:0 12px; } .primary-nav { margin-left:8px; } .top-actions .btn-label { display:none; } .layout { grid-template-columns:1fr; } .topic-sidebar { position:static; max-height:180px; } .topic-links { grid-template-columns:repeat(2,minmax(0,1fr)); } .stat-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:820px) { .difficulty-chart { gap:8px; } }
+    @media(max-width:560px) { .app-frame { padding:0 8px 24px; } .topbar { margin:0 -8px 12px; padding:0 8px; } .brand-word { display:none; } .primary-nav { margin:0; } .primary-nav a { padding:0 8px; font-size:11px; } .top-actions { gap:3px; } .top-actions .btn { width:33px; min-width:33px; padding:0; } .page-heading { align-items:flex-start; flex-direction:column; } .topic-links { grid-template-columns:1fr; } .topic-sidebar { max-height:210px; } .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .stat-primary { grid-column:span 2; } .problem-row { grid-template-columns:27px minmax(0,1fr) 27px 104px; min-height:46px; } .problem-link { font-size:10.5px; } td.status { padding-right:4px; } .status-pill { min-width:96px; padding:0 6px; font-size:9px; } .difficulty-chart { grid-template-columns:1fr; gap:7px; } }
+  </style>
+</head>
+<body>
+<div class="app-frame">
+  <header class="topbar">
+    <a class="brand" href="/?list=focus70"><span class="brand-mark">NC</span><span class="brand-word">nc150</span></a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a class="active" href="/?list=focus70"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>DSA</span></a>
+      <a href="/design?track=all"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg><span>Interview prep</span></a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-ghost btn-sm" href="/print?list={{.ListKey}}" title="Print this list" aria-label="Print this list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></a>
+      <a class="btn btn-ghost btn-sm" href="/print/all" title="Print all prep" aria-label="Print all prep"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 2 2 2-2 2"/></svg></a>
+      <a class="btn btn-ghost btn-sm" href="/export" title="Export progress" aria-label="Export progress"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 16v4h14v-4"/></svg></a>
+      <button class="btn btn-ghost btn-sm" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="topic-sidebar">
+      <details open>
+        <summary><span>On this list</span><span>{{len .TopicNav}} topics</span></summary>
+        <nav class="topic-links" aria-label="Topic navigation">
+          {{range .TopicNav}}
+          <a class="topic-link" href="#topic-{{.ID}}">
+            <span class="topic-link-label"><span>{{.Name}}</span><span>{{.Solved}}/{{.Total}}</span></span>
+            <span class="topic-progress"><i style="width:{{.Percent}}%"></i></span>
+          </a>
+          {{end}}
+        </nav>
+      </details>
+    </aside>
+    <main class="content">
+      <div class="page-heading">
+        <div><h1>{{.ListName}}</h1><p class="subtitle">Problem practice · use ☆ / ★ to add or remove a problem from Focus 70</p></div>
+        <nav class="list-tabs" aria-label="Problem list">
+          <a class="btn btn-sm {{if eq .ListKey "focus70"}}active{{end}}" href="/?list=focus70">Focus 70</a>
+          <a class="btn btn-sm {{if eq .ListKey "nc150"}}active{{end}}" href="/?list=nc150">nc150 context</a>
+        </nav>
+      </div>
+      <div class="stat-grid" aria-label="Progress overview">
+        <div class="stat stat-primary card bg-base-100"><strong>{{.Solved}} / {{.Total}}</strong><span>Solved · {{.SolvedPercent}}%</span><div class="progress"><i style="width:{{.SolvedPercent}}%"></i></div></div>
+        <div class="stat"><strong>{{.Attempted}}</strong><span>Attempted</span></div>
+        <div class="stat"><strong>{{.Review}}</strong><span>Review</span></div>
+        <div class="stat"><strong>{{.NotStarted}}</strong><span>Not started</span></div>
+        <div class="stat"><strong>{{.CompleteTopics}} / {{len .TopicNav}}</strong><span>Topics complete</span></div>
+      </div>
+      <section class="difficulty-panel" aria-label="Difficulty progress">
+        <div class="difficulty-heading"><span>Coverage by difficulty</span><span>solved / total</span></div>
+        <div class="difficulty-chart">
+          {{range .DifficultyStats}}
+          <div><label><span>{{.Name}}</span><span>{{.Solved}} / {{.Total}}</span></label><div class="difficulty-track"><i style="width:{{.Percent}}%"></i></div></div>
+          {{end}}
+        </div>
+      </section>
+      <div class="sections">
+        {{range .Sections}}
+        <section class="topic-card card bg-base-100" id="topic-{{.ID}}">
+          <div class="section-heading">
+            <h2>{{.Pattern}}</h2>
+            <div class="section-tools">{{if .Total}}<span class="section-count"><span>{{.Solved}}/{{.Total}}</span><span class="mini-progress"><i style="width:{{.Percent}}%"></i></span></span>{{else}}<span class="section-count">Extra</span>{{end}}<button class="topic-open" type="button" onclick="document.getElementById('topic-dialog-{{.ID}}').showModal()">Details</button></div>
+          </div>
+          <table><tbody>
+            {{range .Problems}}
+            <tr class="problem-row" id="problem-{{.ID}}">
+              <td class="star"><form method="post" action="/problem/{{.ID}}/star?list={{.ListKey}}"><button class="star" type="submit" aria-label="{{if .Starred}}Remove from Focus 70{{else}}Add to Focus 70{{end}}: {{.Name}}" title="{{if .Starred}}Remove from Focus 70{{else}}Add to Focus 70{{end}}">{{if .Starred}}★{{else}}☆{{end}}</button></form></td>
+              <td class="name">
+                <div class="problem-title"><a class="problem-link" href="{{.LeetCodeURL}}" target="_blank" rel="noopener noreferrer" title="Open problem {{.LeetCodeID}}">{{.Name}}</a><svg class="external-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></div>
+                <div class="problem-meta"><span class="lc-id">LC {{.LeetCodeID}}</span>{{if .Supplemental}}<span class="extra-tag">Extra</span>{{end}}{{if .Premium}}<span class="premium-tag">Premium</span><a class="community-link" href="{{.CommunityURL}}" target="_blank" rel="noopener noreferrer" title="Community solution reference">Community ref ↗</a>{{end}}{{if .NextReview}}<span class="review-date">{{.NextReview}}</span>{{end}}{{if .AttemptCount}}<span>{{.AttemptCount}} attempts</span>{{end}}{{if .ReviewCount}}<span>{{.ReviewCount}} reviews</span>{{end}}<form class="attempt-form" method="post" action="/problem/{{.ID}}/attempt?list={{.ListKey}}"><button class="attempt-button" type="submit" title="Log one practice attempt" aria-label="Log one practice attempt for {{.Name}}">↻</button></form>{{if .History}}<details class="history-log"><summary>History ({{len .History}})</summary><ul>{{range .History}}<li>{{.When}} · {{.Action}}{{if .To}} · {{.From}} → {{.To}}{{end}}</li>{{end}}</ul></details>{{end}}</div>
+              </td>
+              <td class="difficulty"><span class="difficulty-badge" data-difficulty="{{.Difficulty}}" title="{{.Difficulty}}">{{slice .Difficulty 0 1}}</span></td>
+              <td class="status">
+                <div class="status-picker">
+                  <button class="status-pill" type="button" data-status="{{.Status}}" aria-expanded="false" aria-label="Status for {{.Name}}">{{if eq .Status "new"}}New{{else if eq .Status "attempted"}}Attempted{{else if eq .Status "solved"}}Solved{{else}}Review{{end}}</button>
+                  <div class="status-menu">
+                    <form class="status-option" method="post" action="/problem/{{.ID}}?list={{.ListKey}}"><input type="hidden" name="status" value="new"><button type="submit" aria-current="{{if eq .Status "new"}}true{{else}}false{{end}}">New{{if eq .Status "new"}}<span class="status-check">✓</span>{{end}}</button></form>
+                    <form class="status-option" method="post" action="/problem/{{.ID}}?list={{.ListKey}}"><input type="hidden" name="status" value="attempted"><button type="submit" aria-current="{{if eq .Status "attempted"}}true{{else}}false{{end}}">Attempted{{if eq .Status "attempted"}}<span class="status-check">✓</span>{{end}}</button></form>
+                    <form class="status-option" method="post" action="/problem/{{.ID}}?list={{.ListKey}}"><input type="hidden" name="status" value="solved"><button type="submit" aria-current="{{if eq .Status "solved"}}true{{else}}false{{end}}">Solved{{if eq .Status "solved"}}<span class="status-check">✓</span>{{end}}</button></form>
+                    <form class="status-option" method="post" action="/problem/{{.ID}}?list={{.ListKey}}"><input type="hidden" name="status" value="review"><button type="submit" aria-current="{{if eq .Status "review"}}true{{else}}false{{end}}">Review{{if eq .Status "review"}}<span class="status-check">✓</span>{{end}}</button></form>
+                  </div>
+                </div>
+                {{if .Due}}<form class="review-done" method="post" action="/problem/{{.ID}}/reviewed?list={{.ListKey}}"><button type="submit">Reviewed ✓</button></form>{{end}}
+              </td>
+            </tr>
+            {{end}}
+          </tbody></table>
+          <dialog class="topic-dialog" id="topic-dialog-{{.ID}}">
+            <div class="dialog-head"><div><h3>{{.Pattern}}</h3><p>{{.Solved}} solved out of {{.Total}} in this view</p></div><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form></div>
+            <ul class="dialog-list">{{range .Problems}}<li><a href="{{.LeetCodeURL}}" target="_blank" rel="noopener noreferrer">{{.Name}}</a><small>{{.Status}} · LC {{.LeetCodeID}}</small></li>{{end}}</ul>
+          </dialog>
+        </section>
+        {{end}}
+      </div>
+      <footer>Last update: {{.UpdatedAtLabel}} · Stored locally · Use Export to keep a backup.</footer>
+    </main>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const syncThemeButton = () => {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      const dark = root.dataset.theme === 'dark';
+      toggle.textContent = dark ? '◐' : '◑';
+      toggle.setAttribute('aria-pressed', String(dark));
+    };
+    syncThemeButton();
+    document.addEventListener('click', event => {
+      if (event.target.closest('#theme-toggle')) {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('nc150-theme', root.dataset.theme); } catch (_) {}
+        syncThemeButton();
+      }
+    });
+    document.addEventListener('click', event => {
+      const toggle = event.target.closest('.status-pill');
+      const openMenus = document.querySelectorAll('.status-picker.open');
+      if (toggle) {
+        const picker = toggle.closest('.status-picker');
+        const shouldOpen = !picker.classList.contains('open');
+        openMenus.forEach(menu => { menu.classList.remove('open'); menu.querySelector('.status-pill').setAttribute('aria-expanded', 'false'); });
+        if (shouldOpen) { picker.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
+        return;
+      }
+      if (!event.target.closest('.status-picker')) openMenus.forEach(menu => { menu.classList.remove('open'); menu.querySelector('.status-pill').setAttribute('aria-expanded', 'false'); });
+    });
+    document.addEventListener('submit', async event => {
+      const form = event.target.closest('form.status-option');
+      if (!form) return;
+      event.preventDefault();
+      const row = form.closest('tr');
+      const rowID = row && row.id;
+      const currentRegion = document.querySelector('.layout') || document.querySelector('main');
+      const regionSelector = currentRegion && currentRegion.matches('.layout') ? '.layout' : 'main';
+      const currentButton = form.querySelector('button');
+      if (currentButton) currentButton.disabled = true;
+      try {
+        const response = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{'X-Requested-With':'XMLHttpRequest'} });
+        if (!response.ok) throw new Error('Status update failed');
+        const html = await response.text();
+        const nextDocument = new DOMParser().parseFromString(html, 'text/html');
+        const nextRegion = nextDocument.querySelector(regionSelector);
+        if (!nextRegion || !currentRegion) throw new Error('Updated view was not returned');
+        currentRegion.replaceWith(nextRegion);
+        history.replaceState(null, '', response.url);
+        const updatedRow = rowID && document.getElementById(rowID);
+        if (updatedRow) updatedRow.scrollIntoView({block:'center', behavior:'smooth'});
+      } catch (error) {
+        console.error(error);
+        form.submit();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

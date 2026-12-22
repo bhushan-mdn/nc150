@@ -1,0 +1,87 @@
+{{define "problem-table"}}
+<table>
+  <thead><tr><th class="number">#</th><th class="lc">LC#</th><th class="star">*</th><th class="check">□</th><th class="name">Problem</th><th class="difficulty">D</th><th class="status">S</th></tr></thead>
+  <tbody>
+    {{range .}}
+    {{if .IsPattern}}
+    <tr class="pattern"><th colspan="7">{{.Pattern}}</th></tr>
+    {{else}}
+    <tr>
+      <td class="number">{{if .Reference}}{{.Reference}}{{else if eq .Number 0}}+{{else}}{{.Number}}{{end}}</td>
+      <td class="lc">{{if .LeetCodeID}}{{.LeetCodeID}}{{end}}</td>
+      <td class="star">{{if .Starred}}*{{end}}</td>
+      <td class="check"><span class="check-box" aria-hidden="true"></span></td>
+      <td class="name">{{.Name}}</td>
+      <td class="difficulty">{{slice .Difficulty 0 1}}</td>
+      <td class="status">{{if eq .Status "new"}}—{{else if eq .Status "attempted"}}Try{{else if eq .Status "solved"}}✓{{else}}Rev{{end}}</td>
+    </tr>
+    {{end}}
+    {{end}}
+  </tbody>
+</table>
+{{end}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nc150 · print</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; color:#111; background:#fff; font:8pt/1.1 Arial,Helvetica,sans-serif; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; padding:12px 16px; font:14px/1.4 system-ui,sans-serif; }
+    .toolbar a,.toolbar button { padding:7px 10px; color:#111; background:#fff; border:1px solid #888; border-radius:5px; font:inherit; text-decoration:none; }
+    .toolbar-actions { display:flex; gap:8px; }
+    .print-pages { max-width:1100px; margin:0 auto; padding:0 12px 16px; }
+    .page { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5mm; margin-bottom:12px; break-after:page; page-break-after:always; }
+    .page:last-child { break-after:auto; page-break-after:auto; }
+    .column { min-width:0; }
+    table { width:100%; table-layout:fixed; border-collapse:collapse; }
+    th,td { padding:1.25px 2px; border-bottom:0.35pt solid #bbb; vertical-align:middle; }
+    thead th { border-bottom:0.7pt solid #555; color:#222; font-size:6.4pt; font-weight:600; }
+    th.number,td.number { width:6mm; text-align:right; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    th.lc,td.lc { width:10mm; text-align:right; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    th.star,td.star { width:4mm; text-align:center; font-weight:700; }
+    th.check,td.check { width:5mm; text-align:center; }
+    th.difficulty,td.difficulty { width:6mm; text-align:center; }
+    th.status,td.status { width:10mm; text-align:center; }
+    td.name,th.name { white-space:nowrap; overflow:hidden; text-overflow:clip; }
+    .pattern th { padding:2px 3px 1px; border-top:0.8pt solid #777; border-bottom:0; text-align:left; font-size:7pt; font-weight:700; }
+    .check-box { display:inline-block; width:7px; height:7px; border:0.7pt solid #333; vertical-align:middle; }
+    .empty { padding:16px; font:14px system-ui,sans-serif; }
+    @page { size:A4 landscape; margin:5mm; }
+    @media print {
+      .toolbar { display:none; }
+      .print-pages { max-width:none; margin:0; padding:0; }
+      .page { height:199mm; margin:0; gap:4mm; break-inside:avoid; page-break-inside:avoid; }
+      th,td { padding:1px 1.5px; }
+      .print-pages.compact { font-size:7.4pt; line-height:1.05; }
+      .print-pages.compact th,.print-pages.compact td { padding:.7px 1.5px; }
+      .print-pages.compact .pattern th { padding:1.5px 2px .5px; font-size:7pt; }
+      .print-pages.compact .check-box { width:6px; height:6px; }
+    }
+    @media screen and (max-width:760px) {
+      .page { grid-template-columns:1fr; }
+      .column { overflow-x:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>{{.ListName}}{{if .ReviewOnly}} / review{{end}}</strong>
+    <div class="toolbar-actions"><a href="/">Back</a><button type="button" onclick="window.print()">Print</button></div>
+  </div>
+  {{if .PrintPages}}
+  <main class="print-pages {{if .Compact}}compact{{end}}">
+    {{range .PrintPages}}
+    <article class="page" aria-label="Print page {{.Number}}">
+      <div class="column">{{template "problem-table" .Left}}</div>
+      <div class="column">{{template "problem-table" .Right}}</div>
+    </article>
+    {{end}}
+  </main>
+  {{else}}
+  <p class="empty">No problems are marked for review.</p>
+  {{end}}
+</body>
+</html>

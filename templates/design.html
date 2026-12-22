@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nc150 · Interview Prep</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('nc150-theme') || 'dark'; } catch (_) {}</script>
+  <link rel="stylesheet" href="/static/app.css">
+  <style>
+    :root { color-scheme:light; --ink:#17212b; --muted:#607080; --line:#dce3e8; --paper:#fff; --wash:#f3f6f7; --accent:#176b58; --row-line:#edf0f2; }
+    :root[data-theme="dark"] { color-scheme:dark; --ink:#e6edf3; --muted:#9aa8b5; --line:#303a46; --paper:#111821; --wash:#0b0f14; --accent:#9be9a8; --row-line:#26313d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--wash); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1100px; margin:0 auto; padding:24px 18px 48px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px; margin-bottom:16px; }
+    h1 { margin:0; font-size:clamp(24px,4vw,32px); }
+    .sub,footer { color:var(--muted); }
+    nav,.track-tabs { display:flex; flex-wrap:wrap; gap:7px; }
+    a.button { display:inline-block; padding:7px 10px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; text-decoration:none; }
+    a.button.active { color:#111; background:var(--accent); border-color:var(--accent); }
+    button { padding:7px 10px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; font:inherit; cursor:pointer; }
+    .stats { display:grid; grid-template-columns:repeat(5,minmax(90px,1fr)); gap:8px; margin:14px 0; }
+    .stat { padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:9px; }
+    .stat strong { display:block; font-size:20px; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .bar { height:5px; margin-top:7px; overflow:hidden; background:var(--line); border-radius:8px; }
+    .bar i { display:block; height:100%; background:var(--accent); }
+    .categories { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:12px; align-items:start; }
+    section { position:relative; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+    section:has(.status-picker.open) { z-index:20; overflow:visible; }
+    h2 { margin:0; padding:10px 12px; background:var(--wash); font-size:15px; }
+    table { width:100%; border-collapse:collapse; }
+    td { padding:7px 9px; border-top:1px solid var(--row-line); vertical-align:middle; }
+    td.name { width:100%; }
+    td.difficulty { width:52px; text-align:center; color:var(--muted); font-size:12px; }
+    td.status { width:145px; }
+    .status-picker { position:relative; display:inline-block; text-align:left; }
+    .status-picker.open { z-index:50; }
+    .status-pill { display:flex; align-items:center; justify-content:space-between; gap:9px; min-width:112px; height:30px; padding:0 9px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--paper); font-size:10px; font-weight:600; font-family:inherit; cursor:pointer; appearance:none; }
+    .status-pill::after { content:"⌄"; color:var(--muted); font-size:12px; }
+    .status-pill[data-status="solved"] { color:#15966a; border-color:#15966a40; background:#15966a10; }
+    .status-pill[data-status="attempted"] { color:#4b7ed8; border-color:#4b7ed840; background:#4b7ed810; }
+    .status-pill[data-status="review"] { color:#d39712; border-color:#d3971240; background:#d3971210; }
+    .status-menu { display:none; position:absolute; z-index:40; top:calc(100% + 5px); right:0; width:150px; padding:4px; border:1px solid var(--line); border-radius:9px; background:var(--paper); box-shadow:0 12px 30px #0003; }
+    .status-picker.open .status-menu { display:block; }
+    .status-option { margin:0; }
+    .status-option button { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:31px; padding:0 8px; border:0; border-radius:6px; color:var(--ink); background:transparent; font-size:11px; font-family:inherit; text-align:left; cursor:pointer; }
+    .status-option button:hover,.status-option button[aria-current="true"] { background:var(--wash); }
+    .status-check { color:var(--accent); font-weight:700; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    footer { margin-top:15px; font-size:12px; }
+    .entry-meta { display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:4px; color:var(--muted); font-size:10px; }
+    .history-log summary { cursor:pointer; color:var(--accent); }
+    .history-log ul { margin:5px 0 0; padding-left:16px; }
+    .entry-meta button { width:20px; height:20px; padding:0; border:0; background:transparent; color:var(--muted); font-size:12px; }
+    .entry-meta button:hover { color:var(--accent); background:var(--wash); }
+    .review-done { margin-top:4px; }
+    .review-done button { padding:3px 7px; color:var(--accent); font-size:10px; }
+    @media(max-width:620px) { main { padding:16px 10px 30px; } .stats { grid-template-columns:repeat(2,1fr); } .stat:first-child { grid-column:span 2; } td { padding:6px 5px; } td.status { width:130px; } select { max-width:110px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Interview Prep</h1><p class="sub">LLD machine coding, distributed systems, and behavioral stories · saved locally</p></div>
+    <nav>
+      <a class="button btn btn-sm" href="/?list=focus70">DSA</a>
+      <a class="button btn btn-sm" href="/print/design?track={{.Track}}">Print</a>
+      <a class="button btn btn-sm" href="/print/all">Print all prep</a>
+      <button class="btn btn-sm" id="theme-toggle" type="button">Light mode</button>
+    </nav>
+  </header>
+  <nav class="track-tabs" aria-label="Design checklist">
+      <a class="button btn btn-sm {{if eq .Track "all"}}active{{end}}" href="/design?track=all">All prep</a>
+    <a class="button btn btn-sm {{if eq .Track "lld"}}active{{end}}" href="/design?track=lld">Go LLD</a>
+    <a class="button btn btn-sm {{if eq .Track "hld"}}active{{end}}" href="/design?track=hld">HLD</a>
+    <a class="button btn btn-sm {{if eq .Track "behavioral"}}active{{end}}" href="/design?track=behavioral">Behavioral</a>
+  </nav>
+  <div class="stats" aria-label="Design preparation summary">
+    <div class="stat card bg-base-100"><strong>{{.Solved}} / {{.Total}}</strong><span>Solved · {{.Percent}}%</span><div class="bar"><i style="width:{{.Percent}}%"></i></div></div>
+    <div class="stat"><strong>{{.Attempted}}</strong><span>Attempted</span></div>
+    <div class="stat"><strong>{{.Review}}</strong><span>Review</span></div>
+    <div class="stat"><strong>{{.NotStarted}}</strong><span>Not started</span></div>
+    <div class="stat"><strong>{{.Total}}</strong><span>Total items</span></div>
+  </div>
+  <div class="categories">
+    {{range .Categories}}
+    <section class="card bg-base-100">
+      <h2>{{.Category}}</h2>
+      <table><tbody>
+        {{range .Items}}
+        <tr id="design-{{.ID}}">
+          <td class="name">{{.Name}}
+            <div class="entry-meta">{{if .NextReview}}<span>{{.NextReview}}</span>{{end}}{{if .AttemptCount}}<span>{{.AttemptCount}} attempts</span>{{end}}{{if .ReviewCount}}<span>{{.ReviewCount}} reviews</span>{{end}}<form method="post" action="/design/{{.Track}}/{{.ID}}/attempt"><button type="submit" title="Log one practice attempt" aria-label="Log one practice attempt for {{.Name}}">↻</button></form>{{if .History}}<details class="history-log"><summary>History ({{len .History}})</summary><ul>{{range .History}}<li>{{.When}} · {{.Action}}{{if .To}} · {{.From}} → {{.To}}{{end}}</li>{{end}}</ul></details>{{end}}</div>
+          </td>
+          <td class="difficulty" title="{{.Difficulty}}">{{slice .Difficulty 0 1}}</td>
+          <td class="status">
+            <div class="status-picker">
+              <button class="status-pill" type="button" data-status="{{.Status}}" aria-expanded="false" aria-label="Status for {{.Name}}">{{if eq .Status "new"}}New{{else if eq .Status "attempted"}}Attempted{{else if eq .Status "solved"}}Solved{{else}}Review{{end}}</button>
+              <div class="status-menu">
+                <form class="status-option" method="post" action="/design/{{.Track}}/{{.ID}}"><input type="hidden" name="status" value="new"><button type="submit" aria-current="{{if eq .Status "new"}}true{{else}}false{{end}}">New{{if eq .Status "new"}}<span class="status-check">✓</span>{{end}}</button></form>
+                <form class="status-option" method="post" action="/design/{{.Track}}/{{.ID}}"><input type="hidden" name="status" value="attempted"><button type="submit" aria-current="{{if eq .Status "attempted"}}true{{else}}false{{end}}">Attempted{{if eq .Status "attempted"}}<span class="status-check">✓</span>{{end}}</button></form>
+                <form class="status-option" method="post" action="/design/{{.Track}}/{{.ID}}"><input type="hidden" name="status" value="solved"><button type="submit" aria-current="{{if eq .Status "solved"}}true{{else}}false{{end}}">Solved{{if eq .Status "solved"}}<span class="status-check">✓</span>{{end}}</button></form>
+                <form class="status-option" method="post" action="/design/{{.Track}}/{{.ID}}"><input type="hidden" name="status" value="review"><button type="submit" aria-current="{{if eq .Status "review"}}true{{else}}false{{end}}">Review{{if eq .Status "review"}}<span class="status-check">✓</span>{{end}}</button></form>
+              </div>
+            </div>
+            {{if .Due}}<form class="review-done" method="post" action="/design/{{.Track}}/{{.ID}}/reviewed"><button type="submit">Reviewed ✓</button></form>{{end}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody></table>
+    </section>
+    {{end}}
+  </div>
+  <footer>Design and behavioral progress is tracked separately from DSA. Reviews use 1, 3, 7, 14, then 30-day intervals.</footer>
+</main>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const syncThemeButton = () => {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      const dark = root.dataset.theme === 'dark';
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-pressed', String(dark));
+    };
+    syncThemeButton();
+    document.addEventListener('click', event => {
+      if (event.target.closest('#theme-toggle')) {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('nc150-theme', root.dataset.theme); } catch (_) {}
+        syncThemeButton();
+      }
+    });
+    document.addEventListener('click', event => {
+      const toggle = event.target.closest('.status-pill');
+      const openMenus = document.querySelectorAll('.status-picker.open');
+      if (toggle) {
+        const picker = toggle.closest('.status-picker');
+        const shouldOpen = !picker.classList.contains('open');
+        openMenus.forEach(menu => { menu.classList.remove('open'); menu.querySelector('.status-pill').setAttribute('aria-expanded', 'false'); });
+        if (shouldOpen) { picker.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
+        return;
+      }
+      if (!event.target.closest('.status-picker')) openMenus.forEach(menu => { menu.classList.remove('open'); menu.querySelector('.status-pill').setAttribute('aria-expanded', 'false'); });
+    });
+    document.addEventListener('submit', async event => {
+      const form = event.target.closest('form.status-option');
+      if (!form) return;
+      event.preventDefault();
+      const row = form.closest('tr');
+      const rowID = row && row.id;
+      const currentMain = document.querySelector('main');
+      const button = form.querySelector('button');
+      if (button) button.disabled = true;
+      try {
+        const response = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{'X-Requested-With':'XMLHttpRequest'} });
+        if (!response.ok) throw new Error('Status update failed');
+        const html = await response.text();
+        const nextDocument = new DOMParser().parseFromString(html, 'text/html');
+        const nextMain = nextDocument.querySelector('main');
+        if (!currentMain || !nextMain) throw new Error('Updated view was not returned');
+        currentMain.replaceWith(nextMain);
+        history.replaceState(null, '', response.url);
+        const updatedRow = rowID && document.getElementById(rowID);
+        if (updatedRow) updatedRow.scrollIntoView({block:'center', behavior:'smooth'});
+      } catch (error) {
+        console.error(error);
+        form.submit();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

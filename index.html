@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeetCode 150 Tracker</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap');
+      body { font-family: 'Fira Code', 'JetBrains Mono', 'DejaVu Sans Mono', 'Consolas', 'Menlo', 'Monaco', monospace; background: #fff; color: #111; margin: 0; }
+      #container { max-width: 1000px; margin: 0 auto; padding: 0; background: #fff; display: flex; flex-wrap: wrap; gap: 0; }
+      .col { flex: 1 1 50%; min-width: 0; box-sizing: border-box; padding: 0 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.78em; table-layout: fixed; }
+      td { border: 1px solid #d3d3d3; padding: 1px 2px; background: none; color: #111; font-family: 'Fira Code', 'JetBrains Mono', 'DejaVu Sans Mono', 'Consolas', 'Menlo', 'Monaco', monospace; }
+      td.pattern { font-family: 'Inter', 'Arial', sans-serif; font-weight: 600; text-transform: uppercase; vertical-align: middle; text-align: center; width: 8px; letter-spacing: 0.5px; font-size: 0.85em; }
+      .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+      td.name { width: 70px; overflow: hidden; text-overflow: ellipsis; font-size: 0.75em; }
+      td.difficulty { width: 10px; text-align: center; font-size: 0.85em; }
+      td.checkbox { width: 10px; text-align: center; }
+      td.date { width: 18px; text-align: center; font-size: 0.85em; }
+      /* Remove section dividers */
+      @media print {
+        body, #container { background: #fff !important; }
+        table { page-break-inside: avoid; }
+        td.pattern, td.name, td.difficulty, td.checkbox, td.date { padding: 0 1px; }
+        #container { margin: 0; padding: 0; }
+        .col { padding: 0 0.5px; }
+      }
+    </style>
+    <script>
+        const data = [{"pattern":"Arrays & Hashing","problems":[{"name":"Contains Duplicate","difficulty":"Easy"},{"name":"Valid Anagram","difficulty":"Easy"},{"name":"Two Sum","difficulty":"Easy"},{"name":"Group Anagrams","difficulty":"Medium"},{"name":"Top K Frequent Elements","difficulty":"Medium"},{"name":"Encode and Decode Strings","difficulty":"Medium"},{"name":"Product of Array Except Self","difficulty":"Medium"},{"name":"Valid Sudoku","difficulty":"Medium"},{"name":"Longest Consecutive Sequence","difficulty":"Medium"}]},{"pattern":"2 Pointers","problems":[{"name":"Valid Palindrome","difficulty":"Easy"},{"name":"Two Sum II Input Array Is Sorted","difficulty":"Medium"},{"name":"3Sum","difficulty":"Medium"},{"name":"Container With Most Water","difficulty":"Medium"},{"name":"Trapping Rain Water","difficulty":"Hard"}]},{"pattern":"Sliding Window","problems":[{"name":"Best Time to Buy And Sell Stock","difficulty":"Easy"},{"name":"Longest Substring Without Repeating Characters","difficulty":"Medium"},{"name":"Longest Repeating Character Replacement","difficulty":"Medium"},{"name":"Permutation In String","difficulty":"Medium"},{"name":"Minimum Window Substring","difficulty":"Hard"},{"name":"Sliding Window Maximum","difficulty":"Hard"}]},{"pattern":"Stack","problems":[{"name":"Valid Parentheses","difficulty":"Easy"},{"name":"Min Stack","difficulty":"Medium"},{"name":"Evaluate Reverse Polish Notation","difficulty":"Medium"},{"name":"Daily Temperatures","difficulty":"Medium"},{"name":"Car Fleet","difficulty":"Medium"},{"name":"Largest Rectangle In Histogram","difficulty":"Hard"}]},{"pattern":"Binary Search","problems":[{"name":"Binary Search","difficulty":"Easy"},{"name":"Search a 2D Matrix","difficulty":"Medium"},{"name":"Koko Eating Bananas","difficulty":"Medium"},{"name":"Find Minimum In Rotated Sorted Array","difficulty":"Medium"},{"name":"Search In Rotated Sorted Array","difficulty":"Medium"},{"name":"Time Based Key Value Store","difficulty":"Medium"},{"name":"Median of Two Sorted Arrays","difficulty":"Hard"}]},{"pattern":"Linked List","problems":[{"name":"Reverse Linked List","difficulty":"Easy"},{"name":"Merge Two Sorted Lists","difficulty":"Easy"},{"name":"Linked List Cycle","difficulty":"Easy"},{"name":"Reorder List","difficulty":"Medium"},{"name":"Remove Nth Node From End of List","difficulty":"Medium"},{"name":"Copy List With Random Pointer","difficulty":"Medium"},{"name":"Add Two Numbers","difficulty":"Medium"},{"name":"Find The Duplicate Number","difficulty":"Medium"},{"name":"LRU Cache","difficulty":"Medium"},{"name":"Merge K Sorted Lists","difficulty":"Hard"},{"name":"Reverse Nodes In K Group","difficulty":"Hard"}]},{"pattern":"Trees","problems":[{"name":"Invert Binary Tree","difficulty":"Easy"},{"name":"Maximum Depth of Binary Tree","difficulty":"Easy"},{"name":"Diameter of Binary Tree","difficulty":"Easy"},{"name":"Balanced Binary Tree","difficulty":"Easy"},{"name":"Same Tree","difficulty":"Easy"},{"name":"Subtree of Another Tree","difficulty":"Easy"},{"name":"Lowest Common Ancestor of a Binary Search Tree","difficulty":"Medium"},{"name":"Binary Tree Level Order Traversal","difficulty":"Medium"},{"name":"Binary Tree Right Side View","difficulty":"Medium"},{"name":"Count Good Nodes In Binary Tree","difficulty":"Medium"},{"name":"Validate Binary Search Tree","difficulty":"Medium"},{"name":"Kth Smallest Element In a Bst","difficulty":"Medium"},{"name":"Construct Binary Tree From Preorder And Inorder Traversal","difficulty":"Medium"},{"name":"Binary Tree Maximum Path Sum","difficulty":"Hard"},{"name":"Serialize And Deserialize Binary Tree","difficulty":"Hard"}]},{"pattern":"Heap / Prio Queue","problems":[{"name":"Kth Largest Element In a Stream","difficulty":"Easy"},{"name":"Last Stone Weight","difficulty":"Easy"},{"name":"K Closest Points to Origin","difficulty":"Medium"},{"name":"Kth Largest Element In An Array","difficulty":"Medium"},{"name":"Task Scheduler","difficulty":"Medium"},{"name":"Design Twitter","difficulty":"Medium"},{"name":"Find Median From Data Stream","difficulty":"Hard"}]},{"pattern":"Backtracking","problems":[{"name":"Subsets","difficulty":"Medium"},{"name":"Combination Sum","difficulty":"Medium"},{"name":"Combination Sum II","difficulty":"Medium"},{"name":"Permutations","difficulty":"Medium"},{"name":"Subsets II","difficulty":"Medium"},{"name":"Generate Parentheses","difficulty":"Medium"},{"name":"Word Search","difficulty":"Medium"},{"name":"Palindrome Partitioning","difficulty":"Medium"},{"name":"Letter Combinations of a Phone Number","difficulty":"Medium"},{"name":"N Queens","difficulty":"Hard"}]},{"pattern":"Tries","problems":[{"name":"Implement Trie Prefix Tree","difficulty":"Medium"},{"name":"Design Add And Search Words Data Structure","difficulty":"Medium"},{"name":"Word Search II","difficulty":"Hard"}]},{"pattern":"Graphs","problems":[{"name":"Number of Islands","difficulty":"Medium"},{"name":"Max Area of Island","difficulty":"Medium"},{"name":"Clone Graph","difficulty":"Medium"},{"name":"Walls And Gates","difficulty":"Medium"},{"name":"Rotting Oranges","difficulty":"Medium"},{"name":"Pacific Atlantic Water Flow","difficulty":"Medium"},{"name":"Surrounded Regions","difficulty":"Medium"},{"name":"Course Schedule","difficulty":"Medium"},{"name":"Course Schedule II","difficulty":"Medium"},{"name":"Graph Valid Tree","difficulty":"Medium"},{"name":"Number of Connected Components In An Undirected Graph","difficulty":"Medium"},{"name":"Redundant Connection","difficulty":"Medium"},{"name":"Word Ladder","difficulty":"Hard"}]},{"pattern":"Adv. Graphs","problems":[{"name":"Network Delay Time","difficulty":"Medium"},{"name":"Reconstruct Itinerary","difficulty":"Hard"},{"name":"Min Cost to Connect All Points","difficulty":"Medium"},{"name":"Swim In Rising Water","difficulty":"Hard"},{"name":"Alien Dictionary","difficulty":"Hard"},{"name":"Cheapest Flights Within K Stops","difficulty":"Medium"}]},{"pattern":"1-D DP","problems":[{"name":"Climbing Stairs","difficulty":"Easy"},{"name":"Min Cost Climbing Stairs","difficulty":"Easy"},{"name":"House Robber","difficulty":"Medium"},{"name":"House Robber II","difficulty":"Medium"},{"name":"Longest Palindromic Substring","difficulty":"Medium"},{"name":"Palindromic Substrings","difficulty":"Medium"},{"name":"Decode Ways","difficulty":"Medium"},{"name":"Coin Change","difficulty":"Medium"},{"name":"Maximum Product Subarray","difficulty":"Medium"},{"name":"Word Break","difficulty":"Medium"},{"name":"Longest Increasing Subsequence","difficulty":"Medium"},{"name":"Partition Equal Subset Sum","difficulty":"Medium"}]},{"pattern":"2-D DP","problems":[{"name":"Unique Paths","difficulty":"Medium"},{"name":"Longest Common Subsequence","difficulty":"Medium"},{"name":"Best Time to Buy And Sell Stock With Cooldown","difficulty":"Medium"},{"name":"Coin Change II","difficulty":"Medium"},{"name":"Target Sum","difficulty":"Medium"},{"name":"Interleaving String","difficulty":"Medium"},{"name":"Longest Increasing Path In a Matrix","difficulty":"Hard"},{"name":"Distinct Subsequences","difficulty":"Hard"},{"name":"Edit Distance","difficulty":"Medium"},{"name":"Burst Balloons","difficulty":"Hard"},{"name":"Regular Expression Matching","difficulty":"Hard"}]},{"pattern":"Greedy","problems":[{"name":"Maximum Subarray","difficulty":"Medium"},{"name":"Jump Game","difficulty":"Medium"},{"name":"Jump Game II","difficulty":"Medium"},{"name":"Gas Station","difficulty":"Medium"},{"name":"Hand of Straights","difficulty":"Medium"},{"name":"Merge Triplets to Form Target Triplet","difficulty":"Medium"},{"name":"Partition Labels","difficulty":"Medium"},{"name":"Valid Parenthesis String","difficulty":"Medium"}]},{"pattern":"Intervals","problems":[{"name":"Insert Interval","difficulty":"Medium"},{"name":"Merge Intervals","difficulty":"Medium"},{"name":"Non Overlapping Intervals","difficulty":"Medium"},{"name":"Meeting Rooms","difficulty":"Easy"},{"name":"Meeting Rooms II","difficulty":"Medium"},{"name":"Minimum Interval to Include Each Query","difficulty":"Hard"}]},{"pattern":"Math & Geometry","problems":[{"name":"Rotate Image","difficulty":"Medium"},{"name":"Spiral Matrix","difficulty":"Medium"},{"name":"Set Matrix Zeroes","difficulty":"Medium"},{"name":"Happy Number","difficulty":"Easy"},{"name":"Plus One","difficulty":"Easy"},{"name":"Pow(x, n)","difficulty":"Medium"},{"name":"Multiply Strings","difficulty":"Medium"},{"name":"Detect Squares","difficulty":"Medium"}]},{"pattern":"Bit Manipulation","problems":[{"name":"Single Number","difficulty":"Easy"},{"name":"Number of 1 Bits","difficulty":"Easy"},{"name":"Counting Bits","difficulty":"Easy"},{"name":"Reverse Bits","difficulty":"Easy"},{"name":"Missing Number","difficulty":"Easy"},{"name":"Sum of Two Integers","difficulty":"Medium"},{"name":"Reverse Integer","difficulty":"Medium"}]}];
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const container = document.getElementById('container');
+          let patternCount = 1;
+          // Helper to create tables for a range of pattern indices
+          function createColumnTables(startIdx, endIdx) {
+            const col = document.createElement('div');
+            col.className = 'col';
+            for (let i = startIdx; i < endIdx && i < data.length; i++) {
+              const section = data[i];
+              const table = document.createElement('table');
+              section.problems.forEach((problem, idx) => {
+                const row = document.createElement('tr');
+                if (idx === 0) {
+                  const patternCell = document.createElement('td');
+                  patternCell.className = 'pattern vertical-text';
+                  patternCell.textContent = patternCount + '. ' + section.pattern.toUpperCase();
+                  patternCell.rowSpan = section.problems.length;
+                  row.appendChild(patternCell);
+                }
+                const checkboxCell = document.createElement('td');
+                checkboxCell.className = 'checkbox';
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkboxCell.appendChild(checkbox);
+                const nameCell = document.createElement('td');
+                nameCell.className = 'name';
+                nameCell.textContent = problem.name;
+                const difficultyCell = document.createElement('td');
+                difficultyCell.className = 'difficulty';
+                difficultyCell.textContent = problem.difficulty[0].toUpperCase();
+                const dateCell = document.createElement('td');
+                dateCell.className = 'date';
+                dateCell.innerHTML = '&nbsp;';
+                row.appendChild(checkboxCell);
+                row.appendChild(nameCell);
+                row.appendChild(difficultyCell);
+                row.appendChild(dateCell);
+                table.appendChild(row);
+              });
+              col.appendChild(table);
+              patternCount++;
+            }
+            return col;
+          }
+          // Page 1: 1–6 col1, 7–10 col2; Page 2: 11–14 col1, 15–18 col2
+          container.appendChild(createColumnTables(0, 6));   // col1a
+          container.appendChild(createColumnTables(6, 10));  // col2a
+          container.appendChild(createColumnTables(10, 14)); // col1b
+          container.appendChild(createColumnTables(14, 18)); // col2b
+        });
+
+
+        console.log(data);
+    </script>
+</head>
+<body>
+    <div id="container">
+      <!-- h1 removed -->
+    </div>
+</body>
+</html>
